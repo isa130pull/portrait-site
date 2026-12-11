@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f6">
+  <title>AI美少女1/149 をダウンロード</title>
+  <meta name="description" content="AI美少女1/149は、149人のAI美少女と恋をする推し恋コレクションゲーム。iPhoneはApp Store、AndroidはGoogle Playへ自動で移動します。">
+  <!-- 共有用の自動振り分けリンク。検索には出さず、正本は紹介ページに寄せる -->
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://isa130pull.github.io/portrait-site/apps/ai-girl/">
+  <link rel="icon" type="image/jpeg" href="../../../images/ai-girl/app-icon.jpg">
+  <link rel="apple-touch-icon" href="../../../images/ai-girl/app-icon.jpg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI美少女1/149｜149人のAI美少女と恋をする推し恋コレクションゲーム">
+  <meta property="og:description" content="149人の中から運命の1人をさがそう。基本プレイ無料。iPhone・Android対応。">
+  <meta property="og:image" content="https://isa130pull.github.io/portrait-site/images/ai-girl/ogp.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:url" content="https://isa130pull.github.io/portrait-site/apps/ai-girl/go/">
+  <meta property="og:site_name" content="AI美少女1/149">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@isa130pull">
+  <meta name="twitter:title" content="AI美少女1/149｜149人のAI美少女と恋をする推し恋コレクションゲーム">
+  <meta name="twitter:description" content="149人の中から運命の1人をさがそう。基本プレイ無料。iPhone・Android対応。">
+  <meta name="twitter:image" content="https://isa130pull.github.io/portrait-site/images/ai-girl/ogp.jpg">
+
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff0f6;color:#6b3a5e;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;text-align:center}
+    main{padding:24px;width:100%;max-width:360px}
+    img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 18px rgba(232,85,154,.3)}
+    h1{font-size:20px;margin:14px 0 6px}
+    p{margin:0 0 20px;font-size:14px}
+    a.btn{display:block;margin:12px 0;padding:15px 20px;border-radius:999px;background:#e8559a;color:#fff;text-decoration:none;font-weight:700}
+    a.sub{display:block;margin-top:18px;font-size:13px;color:#6b3a5e}
+  </style>
+</head>
+<body>
+<main>
+  <img src="../../../images/ai-girl/app-icon.jpg" alt="AI美少女1/149 アプリアイコン" width="96" height="96">
+  <h1>AI美少女1/149</h1>
+  <p id="msg">ストアへ移動します…</p>
+  <a class="btn" id="ios" href="https://apps.apple.com/jp/app/id6451026485">iPhone：App Store でダウンロード</a>
+  <a class="btn" id="android" href="https://play.google.com/store/apps/details?id=com.Isao.AIGirl">Android：Google Play でダウンロード</a>
+  <a class="sub" id="intro" href="../">アプリの紹介を見る</a>
+</main>
+<script>
+(function () {
+  var IOS = document.getElementById("ios").href;
+  var ANDROID = document.getElementById("android").href;
+  var INTRO = document.getElementById("intro").href;
+
+  // 端末ごとの移動先を返す。iOS / Android 以外（PC など）は紹介ページ。
+  // ?src=xxx を渡すと、App Store のキャンペーン (ct) と Google Play の referrer に引き継ぐ。
+  function pickTarget(ua, touchPoints, src) {
+    // iPadOS 13+ は Mac の UA を名乗るのでタッチ点数で見分ける
+    var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1);
+    var isAndroid = /Android/.test(ua);
+    if (isIOS) return IOS + (src ? "?ct=" + encodeURIComponent(src) : "");
+    if (isAndroid) return ANDROID + (src ? "&referrer=" + encodeURIComponent("utm_source=" + src) : "");
+    return INTRO;
+  }
+
+  var src = new URLSearchParams(location.search).get("src");
+  var target = pickTarget(navigator.userAgent, navigator.maxTouchPoints || 0, src);
+  if (target === INTRO) {
+    document.getElementById("msg").textContent = "お使いの端末に合うストアを選んでください";
+  }
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
