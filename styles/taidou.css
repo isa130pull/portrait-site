@@ -1,0 +1,46 @@
+/* 帯同三国志の紹介ページだけで使う手書きフォント（アプリ内と同じ「立冬のころに」）。
+   ページで使う文字だけに絞った woff2 を読み込む。本文は読みやすさのため既定の書体のまま。
+   この字体にはハングル・繁体字が無いため、韓国語・繁体字中国語のページ（:lang(ko)・:lang(zh-Hant)）では
+   以下の指定をすべて外し、見出しも既定の書体・太さ・大きさにする（筆跡を太らせる -webkit-text-stroke も付けない）。
+   :where() で包んで、日本語・英語ページでの詳細度は変えない。 */
+@font-face {
+  font-family: "Taidou Hand";
+  src: url("fonts/taidou/as-winter-begins-subset.woff2?v=20261209-2") format("woff2");
+  font-display: swap;
+}
+
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) {
+  --hand-font: "Taidou Hand", var(--body-font);
+}
+
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .brand span,
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .hero h1,
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) h2,
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .feature-card h3,
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .screenshots figcaption,
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .release-status,
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .header-cta,
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .store-pending,
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .app-page-nav span,
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .footer-brand strong {
+  font-family: var(--hand-font);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.03em;
+  /* アプリ内（TextMeshPro）と同じく筆跡を少し太らせる */
+  -webkit-text-stroke: 0.04em currentColor;
+  paint-order: stroke fill;
+}
+
+/* 手書きは同じ大きさでも小さく見えるため、見出しを少し大きくする */
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .hero h1 { font-size: clamp(52px, 6.4vw, 84px); line-height: 1.15; }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .hero h1 .app-hero-subtitle { font-size: clamp(24px, 2.6vw, 32px); color: var(--accent); -webkit-text-stroke-width: 0.02em; }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) h2 { font-size: clamp(30px, 3.4vw, 42px); }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .feature-card h3 { font-size: clamp(21px, 2vw, 25px); }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .screenshots figcaption { font-size: 17px; }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .brand span { font-size: 20px; }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .release-status { font-size: 18px; }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .release-status > span:first-child { font-size: 16px; }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .store-pending strong { font-size: 21px; }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .store-pending span { font-size: 15px; }
+body.theme-taidou.app-detail:where(:not(:lang(ko), :lang(zh-Hant))) .app-page-nav span { font-size: 14px; }
